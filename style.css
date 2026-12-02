@@ -1,0 +1,69 @@
+/* ====================================================
+   Custom Styles - Portfolio Daffa Arvin Karkasa
+   Theme: Hitam, Merah, Emas (Luxury Dark & Gold-Red Accent)
+   ==================================================== */
+
+/* Smooth Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #7f1d1d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
+/* Active Navigation Indicator (Emas / Gold) */
+.nav-link.active {
+  color: #fbbf24;
+  position: relative;
+  font-weight: 600;
+}
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, #ef4444, #fbbf24);
+  border-radius: 2px;
+}
+
+/* Intro Screen Transition */
+#intro-screen {
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
+}
+
+#intro-screen.intro-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hello Word Animation (Smooth & Relaxed) */
+.hello-word {
+  display: inline-block;
+  animation: helloPop 0.35s ease-out;
+}
+
+@keyframes helloPop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Certificate Modal Animation */
+#cert-modal.active {
+  display: flex;
+}

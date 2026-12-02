@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Pribadi | Daffa Arvin Karkasa</title>
+  
+  <!-- Tailwind CSS CDN (Framework) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            theme: {
+              black: '#0a0a0a',
+              dark: '#141414',
+              card: '#18181b',
+              border: '#27272a',
+              red: '#dc2626',
+              gold: '#fbbf24',
+              goldDark: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0a0a0a] text-neutral-100 font-sans antialiased selection:bg-red-600 selection:text-white relative overflow-x-hidden">
+
+  <!-- ==================== INTRO MULTI-BAHASA "HELLO" ==================== -->
+  <div id="intro-screen" class="fixed inset-0 z-[9999] bg-[#0a0a0a] flex flex-col items-center justify-center select-none">
+    <!-- Ambient Orb -->
+    <div class="absolute w-72 h-72 rounded-full bg-gradient-to-r from-red-600/20 to-amber-500/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 text-center space-y-4 px-4">
+      <!-- Dot indicator -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-400">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+        <span id="hello-lang">Indonesia</span>
+      </div>
+
+      <!-- Animated Greeting Text -->
+      <div class="h-20 flex items-center justify-center">
+        <h1 id="hello-text" class="text-5xl sm:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-amber-400 to-yellow-300 hello-word">
+          Halo
+        </h1>
+      </div>
+
+      <p class="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+        Memuat Portofolio Daffa Arvin Karkasa
+      </p>
+    </div>
+
+    <!-- Skip Button -->
+    <button id="skip-intro" class="absolute bottom-8 text-xs font-mono text-neutral-500 hover:text-amber-400 transition flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-800 bg-neutral-900/60 backdrop-blur">
+      <span>Lewati Intro</span>
+      <i class="fa-solid fa-forward-step text-[10px]"></i>
+    </button>
+  </div>
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed top-0 left-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <div class="fixed bottom-10 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0a0a0a]/90 border-b border-neutral-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2.5 font-bold text-lg sm:text-xl tracking-tight text-white group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-red-600/30 group-hover:scale-105 transition">
+          <i class="fa-solid fa-laptop-code text-sm"></i>
+        </span>
+        <span>Daffa Arvin<span class="text-amber-400">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-300">
+        <a href="#home" class="nav-link hover:text-amber-400 transition">Beranda</a>
+        <a href="#about" class="nav-link hover:text-amber-400 transition">Tentang</a>
+        <a href="#skills" class="nav-link hover:text-amber-400 transition">Kemampuan</a>
+        <a href="#certificates" class="nav-link hover:text-amber-400 transition">Sertifikasi</a>
+        <a href="#projects" class="nav-link hover:text-amber-400 transition">Proyek</a>
+        <a href="#contact" class="nav-link hover:text-amber-400 transition">Kontak</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#contact" class="px-5 py-2 rounded-lg bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-sm font-semibold transition shadow-lg shadow-red-700/20">
+          Hubungi Saya
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button id="menu-toggle" class="md:hidden text-neutral-300 hover:text-white p-2 rounded-lg" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#121212] border-b border-neutral-800 px-6 py-4 space-y-3">
+      <a href="#home" class="block text-neutral-300 hover:text-amber-400 py-1">Beranda</a>
+      <a href="#about" class="block text-neutral-300 hover:text-amber-400 py-1">Tentang Saya</a>
+      <a href="#skills" class="block text-neutral-300 hover:text-amber-400 py-1">Kemampuan</a>
+      <a href="#certificates" class="block text-neutral-300 hover:text-amber-400 py-1">Sertifikasi</a>
+      <a href="#projects" class="block text-neutral-300 hover:text-amber-400 py-1">Daftar Proyek</a>
+      <a href="#contact" class="block text-neutral-300 hover:text-amber-400 py-1">Kontak</a>
+      <div class="pt-2 border-t border-neutral-800">
+        <a href="#contact" class="block w-full py-2 rounded-lg bg-gradient-to-r from-red-600 to-amber-600 text-white text-center text-sm font-semibold">Hubungi Saya</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-24 py-12">
+
+    <!-- ==================== HERO / BERANDA ==================== -->
+    <section id="home" class="min-h-[75vh] flex flex-col-reverse md:flex-row items-center justify-between gap-12 pt-4">
+      
+      <!-- Text Info -->
+      <div class="flex-1 space-y-6 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-amber-500/30 text-amber-300 text-xs font-mono shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span>Universitas Pamulang • Sistem Informasi</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Halo, Saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-amber-400 to-yellow-400">Daffa Arvin Karkasa</span> 
+        </h1>
+
+        <p class="text-base sm:text-lg text-neutral-300 font-medium">
+          Mahasiswa Sistem Informasi <span class="text-red-500">|</span> Web Developer Enthusiast <span class="text-amber-400">|</span> UI/UX Designer
+        </p>
+
+        <!-- Motto Quote -->
+        <blockquote class="text-sm italic text-neutral-300 border-l-4 border-amber-500 pl-4 py-2 bg-gradient-to-r from-red-950/20 to-neutral-900/40 rounded-r-lg max-w-lg">
+          "Terus belajar, terus berkembang, dan ciptakan sesuatu yang bermanfaat bagi nusa dan bangsa."
+        </blockquote>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold shadow-lg shadow-red-900/30 transition flex items-center gap-2">
+            <span>Lihat Proyek</span>
+            <i class="fa-solid fa-arrow-down text-sm"></i>
+          </a>
+          <a href="#certificates" class="px-6 py-3 rounded-xl bg-[#18181b] hover:bg-neutral-800 border border-amber-500/40 text-amber-300 font-semibold transition flex items-center gap-2 shadow-md">
+            <i class="fa-solid fa-award text-amber-400"></i>
+            <span>Lihat Sertifikat</span>
+          </a>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex items-center justify-center md:justify-start gap-5 pt-3 text-neutral-400 text-xl">
+          <a href="https://instagram.com/avacadaffa_" target="_blank" rel="noreferrer" class="hover:text-amber-400 transition" title="Instagram @avacadaffa_">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="mailto:daffaarvin@gmail.com" class="hover:text-red-500 transition" title="Email: daffaarvin@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://wa.me/6287748106859" target="_blank" rel="noreferrer" class="hover:text-emerald-400 transition" title="WhatsApp: 087748106859">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noreferrer" class="hover:text-amber-400 transition" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual with Clean Gold-Red Border Glow -->
+      <div class="flex-1 flex justify-center relative">
+        <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+          <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-500 opacity-25 blur-xl"></div>
+          <div class="relative w-full h-full rounded-2xl overflow-hidden border-2 border-amber-500/40 bg-neutral-900 shadow-2xl flex items-center justify-center">
+            <img src="profile.jpg" 
+                 alt="Foto Profil Daffa Arvin Karkasa" 
+                 class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
+            <div class="absolute bottom-3 left-3 right-3 bg-[#0a0a0a]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-neutral-800 flex items-center justify-between text-xs">
+              <span class="font-medium text-neutral-200">Daffa Arvin • UI/UX & Web</span>
+              <span class="text-amber-400 font-mono flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Active
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ME ==================== -->
+    <section id="about" class="space-y-8 scroll-mt-24">
+      <div class="border-b border-neutral-800 pb-4">
+        <span class="text-amber-400 font-mono text-sm uppercase tracking-wider">01. Tentang Saya</span>
+        <h2 class="text-3xl font-bold text-white mt-1">Profil & Latar Belakang</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Bio Card -->
+        <div class="md:col-span-2 p-6 rounded-2xl bg-[#141414] border border-neutral-800 space-y-4">
+          <p class="text-neutral-300 leading-relaxed">
+            Halo! Saya <strong class="text-amber-400">Daffa Arvin Karkasa</strong>, mahasiswa Program Studi <strong class="text-white">Sistem Informasi di Universitas Pamulang</strong>. Saya memiliki ketertarikan mendalam dalam bidang teknologi informasi, pengembangan website, desain UI/UX, dan dunia digital.
+          </p>
+          <p class="text-neutral-400 leading-relaxed">
+            Saya senang mempelajari hal-hal baru, mengembangkan keterampilan, serta mencoba berbagai proyek kreatif yang berkaitan dengan teknologi. Saya memiliki semangat untuk terus berkembang, berpikir kreatif, dan meningkatkan kemampuan dalam bidang teknologi.
+          </p>
+
+          <!-- Career Goal Section -->
+          <div class="p-4 rounded-xl bg-gradient-to-r from-red-950/30 to-amber-950/20 border border-amber-500/30 space-y-1">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-red-500"></i> Tujuan Karier
+            </h4>
+            <p class="text-sm text-neutral-300">
+              Saya ingin terus mengembangkan kemampuan di bidang teknologi informasi, khususnya pengembangan website dan aplikasi, serta menciptakan solusi digital yang bermanfaat dan mudah digunakan.
+            </p>
+          </div>
+          
+          <!-- Key Focus Points -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-neutral-300 font-mono">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Pengembangan Web & Mobile</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Desain UI/UX & Prototyping</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Basis Data & Sistem Informasi</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Solusi Digital Bermanfaat</div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Card -->
+        <div class="p-6 rounded-2xl bg-[#141414] border border-neutral-800 flex flex-col justify-between space-y-6">
+          <div>
+            <h3 class="text-lg font-semibold text-white">Biodata Singkat</h3>
+            <p class="text-xs text-neutral-400 mt-1">Identitas akademis & fokus minat</p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex flex-col border-b border-neutral-800 pb-2">
+              <span class="text-xs text-neutral-400">Perguruan Tinggi:</span>
+              <span class="text-neutral-200 font-medium">Universitas Pamulang</span>
+            </div>
+            <div class="flex flex-col border-b border-neutral-800 pb-2">
+              <span class="text-xs text-neutral-400">Program Studi:</span>
+              <span class="text-amber-400 font-medium">Sistem Informasi</span>
+            </div>
+            <div class="flex justify-between border-b border-neutral-800 pb-2">
+              <span class="text-neutral-400">Sertifikasi:</span>
+              <span class="text-amber-400 font-bold">6 Lisensi</span>
+            </div>
+            <div class="flex justify-between border-b border-neutral-800 pb-2">
+              <span class="text-neutral-400">Proyek Portofolio:</span>
+              <span class="text-red-400 font-bold">5+ Karya</span>
+            </div>
+          </div>
+
+          <a href="#contact" class="w-full py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-amber-300 text-center text-sm font-semibold border border-amber-500/40 transition block shadow-sm">
+            Hubungi untuk Kolaborasi
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills" class="space-y-8 scroll-mt-24">
+      <div class="border-b border-neutral-800 pb-4">
+        <span class="text-amber-400 font-mono text-sm uppercase tracking-wider">02. Keahlian</span>
+        <h2 class="text-3xl font-bold text-white mt-1">Keahlian & Penguasaan Teknologi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Web Development -->
+        <div class="p-6 rounded-2xl bg-[#141414] border border-neutral-800 hover:border-red-600/50 transition group">
+          <div class="w-10 h-10 rounded-xl bg-red-600/10 text-red-500 border border-red-600/30 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i class="fa-solid fa-code text-lg"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Web Development</h3>
+          <p class="text-neutral-400 text-sm mb-4">Membangun struktur dan antarmuka web yang rapi, modern, dan interaktif.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-amber-300 font-mono">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-amber-300 font-mono">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-amber-300 font-mono">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 font-mono">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 font-mono">WordPress</span>
+          </div>
+        </div>
+
+        <!-- UI/UX & Mobile -->
+        <div class="p-6 rounded-2xl bg-[#141414] border border-neutral-800 hover:border-amber-500/50 transition group">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i class="fa-solid fa-pen-nib text-lg"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Figma & UI/UX Design</h3>
+          <p class="text-neutral-400 text-sm mb-4">Merancang wireframe, user flow, dan desain antarmuka aplikasi intuitif.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-amber-300 font-mono">Figma</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-amber-300 font-mono">UI/UX Research</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-red-300 font-mono">Flutter (Mobile)</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 font-mono">Prototyping</span>
+          </div>
+        </div>
+
+        <!-- Database & Python -->
+        <div class="p-6 rounded-2xl bg-[#141414] border border-neutral-800 hover:border-red-600/50 transition group">
+          <div class="w-10 h-10 rounded-xl bg-red-600/10 text-red-500 border border-red-600/30 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i class="fa-solid fa-database text-lg"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Database & Sistem Informasi</h3>
+          <p class="text-neutral-400 text-sm mb-4">Manajemen basis data, pemodelan data, dan pemrograman Python.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-amber-300 font-mono">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-amber-300 font-mono">SQL / Database</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 font-mono">Sistem Informasi</span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 font-mono">Git & GitHub</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATES / SERTIFIKASI ==================== -->
+    <section id="certificates" class="space-y-8 scroll-mt-24">
+      <div class="border-b border-neutral-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-amber-400 font-mono text-sm uppercase tracking-wider">03. Sertifikasi</span>
+          <h2 class="text-3xl font-bold text-white mt-1">Sertifikat & Lisensi Profesional</h2>
+        </div>
+        <p class="text-neutral-400 text-sm">6 Sertifikat resmi terverifikasi</p>
+      </div>
+
+      <!-- Certificate Grid (6 Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Cert 1: Google IT Automation with Python -->
+        <div class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-amber-500/50 transition flex flex-col group">
+          <div class="relative h-44 overflow-hidden bg-neutral-900 cursor-pointer" onclick="openCertModal('cert-google-it.jpg', 'Google IT Automation with Python', 'Coursera & Google')">
+            <img src="cert-google-it.jpg" alt="Google IT Automation with Python" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-3 py-1.5 rounded-lg bg-amber-500 text-black text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+              </span>
+            </div>
+            <div class="absolute top-3 left-3 bg-[#0a0a0a]/90 backdrop-blur px-2.5 py-0.5 rounded text-[11px] font-mono text-amber-400 border border-neutral-800">
+              Google / Coursera
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">Google IT Automation with Python</h3>
+              <p class="text-neutral-400 text-xs mt-1">Professional Certificate (6 Course Program) mencakup Python, Git & GitHub, dan otomatisasi sistem.</p>
+            </div>
+            <button onclick="openCertModal('cert-google-it.jpg', 'Google IT Automation with Python', 'Coursera & Google')" class="w-full py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-amber-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 2: Figma for UI/UX Design -->
+        <div class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-red-600/50 transition flex flex-col group">
+          <div class="relative h-44 overflow-hidden bg-neutral-900 cursor-pointer" onclick="openCertModal('cert-figma.jpg', 'Figma for UI/UX Design', 'MySkill')">
+            <img src="cert-figma.jpg" alt="Figma for UI/UX Design" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+              </span>
+            </div>
+            <div class="absolute top-3 left-3 bg-[#0a0a0a]/90 backdrop-blur px-2.5 py-0.5 rounded text-[11px] font-mono text-red-400 border border-neutral-800">
+              MySkill Short Class
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-red-400 transition">Figma for UI/UX Design</h3>
+              <p class="text-neutral-400 text-xs mt-1">UI/UX Research and Design, prinsip desain antarmuka, component system, dan interactive prototyping.</p>
+            </div>
+            <button onclick="openCertModal('cert-figma.jpg', 'Figma for UI/UX Design', 'MySkill')" class="w-full py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-red-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 3: CSS Certification Course -->
+        <div class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-amber-500/50 transition flex flex-col group">
+          <div class="relative h-44 overflow-hidden bg-neutral-900 cursor-pointer" onclick="openCertModal('cert-css.jpg', 'CSS Certification Course', 'Programming Hub & Google Developers Launchpad')">
+            <img src="cert-css.jpg" alt="CSS Certification Course" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-3 py-1.5 rounded-lg bg-amber-500 text-black text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+              </span>
+            </div>
+            <div class="absolute top-3 left-3 bg-[#0a0a0a]/90 backdrop-blur px-2.5 py-0.5 rounded text-[11px] font-mono text-amber-400 border border-neutral-800">
+              Google Launchpad
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">CSS Certification Course</h3>
+              <p class="text-neutral-400 text-xs mt-1">Certificate of Excellence atas penguasaan styling web modern, tata letak responsif, dan fundamental CSS.</p>
+            </div>
+            <button onclick="openCertModal('cert-css.jpg', 'CSS Certification Course', 'Programming Hub & Google Developers Launchpad')" class="w-full py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-amber-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 4: Looker Data Studio -->
+        <div class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-red-600/50 transition flex flex-col group">
+          <div class="relative h-44 overflow-hidden bg-neutral-900 cursor-pointer" onclick="openCertModal('cert-looker.jpg', 'Data Visualization with Looker Data Studio', 'MySkill')">
+            <img src="cert-looker.jpg" alt="Data Visualization with Looker Data Studio" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+              </span>
+            </div>
+            <div class="absolute top-3 left-3 bg-[#0a0a0a]/90 backdrop-blur px-2.5 py-0.5 rounded text-[11px] font-mono text-red-400 border border-neutral-800">
+              MySkill Short Class
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-red-400 transition">Data Visualization with Looker Data Studio</h3>
+              <p class="text-neutral-400 text-xs mt-1">Perancangan dashboard analitik data visual interaktif untuk pelaporan performa bisnis dan sistem.</p>
+            </div>
+            <button onclick="openCertModal('cert-looker.jpg', 'Data Visualization with Looker Data Studio', 'MySkill')" class="w-full py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-red-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 5: Python for Data Analysis -->
+        <div class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-amber-500/50 transition flex flex-col group">
+          <div class="relative h-44 overflow-hidden bg-neutral-900 cursor-pointer" onclick="openCertModal('cert-python-data.jpg', 'Python Introduction for Data Analysis', 'MySkill')">
+            <img src="cert-python-data.jpg" alt="Python Introduction for Data Analysis" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-3 py-1.5 rounded-lg bg-amber-500 text-black text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+              </span>
+            </div>
+            <div class="absolute top-3 left-3 bg-[#0a0a0a]/90 backdrop-blur px-2.5 py-0.5 rounded text-[11px] font-mono text-amber-400 border border-neutral-800">
+              MySkill Short Class
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">Python Introduction for Data Analysis</h3>
+              <p class="text-neutral-400 text-xs mt-1">Pemanfaatan sintaks Python untuk pembersihan data, pengolahan dataset, dan analisis data science.</p>
+            </div>
+            <button onclick="openCertModal('cert-python-data.jpg', 'Python Introduction for Data Analysis', 'MySkill')" class="w-full py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-amber-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 6: Basic English -->
+        <div class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-red-600/50 transition flex flex-col group">
+          <div class="relative h-44 overflow-hidden bg-neutral-900 cursor-pointer" onclick="openCertModal('cert-english.jpg', 'Basic English Certification', 'MySkill')">
+            <img src="cert-english.jpg" alt="Basic English Certification" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+              </span>
+            </div>
+            <div class="absolute top-3 left-3 bg-[#0a0a0a]/90 backdrop-blur px-2.5 py-0.5 rounded text-[11px] font-mono text-red-400 border border-neutral-800">
+              MySkill Scholarship
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-red-400 transition">Basic English Certification</h3>
+              <p class="text-neutral-400 text-xs mt-1">Kompetensi bahasa Inggris dasar untuk komunikasi profesional, pemahaman dokumentasi teknis, dan kolaborasi.</p>
+            </div>
+            <button onclick="openCertModal('cert-english.jpg', 'Basic English Certification', 'MySkill')" class="w-full py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-red-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO / PROJECTS (MINIMAL 5 KARYA) ==================== -->
+    <section id="projects" class="space-y-8 scroll-mt-24">
+      <div class="border-b border-neutral-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-amber-400 font-mono text-sm uppercase tracking-wider">04. Portofolio</span>
+          <h2 class="text-3xl font-bold text-white mt-1">Daftar Proyek & Karya</h2>
+        </div>
+        <p class="text-neutral-400 text-sm">Menampilkan 5 proyek terfokus pada Web, UI/UX, dan Sistem Informasi</p>
+      </div>
+
+      <!-- Project Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Proyek 1: Sistem Informasi Kampus -->
+        <article class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-amber-500/50 transition flex flex-col group">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" 
+                 alt="Sistem Informasi Akademik" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute top-3 right-3 bg-[#0a0a0a]/90 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-amber-400 border border-neutral-800">
+              Sistem Informasi
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition">01. Portal Sistem Informasi Akademik</h3>
+              <p class="text-neutral-400 text-sm mt-2 line-clamp-3">
+                Aplikasi sistem informasi pengelolaan data mahasiswa, rencana studi (KRS), rekapitulasi nilai, dan manajemen basis data kampus terintegrasi.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-300">
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded text-amber-300">SQL Database</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">HTML/CSS</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">JavaScript</span>
+              </div>
+              <div class="flex items-center gap-4 pt-2 text-sm">
+                <a href="https://github.com" target="_blank" class="text-neutral-300 hover:text-white flex items-center gap-1.5">
+                  <i class="fa-brands fa-github"></i> Repository
+                </a>
+                <a href="#projects" class="text-amber-400 hover:underline flex items-center gap-1.5">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 2: Figma UI/UX Design -->
+        <article class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-red-600/50 transition flex flex-col group">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80" 
+                 alt="UI/UX Mobile Redesign" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute top-3 right-3 bg-[#0a0a0a]/90 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-red-400 border border-neutral-800">
+              UI/UX Design
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition">02. Desain Antarmuka Mobile App E-Commerce</h3>
+              <p class="text-neutral-400 text-sm mt-2 line-clamp-3">
+                Rancangan antarmuka pengguna (UI) dan alur pengalaman pengguna (UX) untuk aplikasi belanja mobile modern, lengkap dengan interactive prototyping di Figma.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-300">
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded text-red-300">Figma</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">UI/UX</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">Design System</span>
+              </div>
+              <div class="flex items-center gap-4 pt-2 text-sm">
+                <a href="https://figma.com" target="_blank" class="text-neutral-300 hover:text-white flex items-center gap-1.5">
+                  <i class="fa-brands fa-figma"></i> Prototype
+                </a>
+                <a href="#projects" class="text-red-400 hover:underline flex items-center gap-1.5">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Case Study
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 3: Flutter Mobile App -->
+        <article class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-amber-500/50 transition flex flex-col group">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" 
+                 alt="Flutter Mobile App" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute top-3 right-3 bg-[#0a0a0a]/90 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-amber-400 border border-neutral-800">
+              Flutter Mobile
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition">03. Habit Tracker Mobile App</h3>
+              <p class="text-neutral-400 text-sm mt-2 line-clamp-3">
+                Aplikasi pencatatan kebiasaan harian lintas platform (Android/iOS) dibangun menggunakan Flutter dengan antarmuka yang bersih dan interaktif.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-300">
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded text-amber-300">Flutter</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">Dart</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">Mobile Dev</span>
+              </div>
+              <div class="flex items-center gap-4 pt-2 text-sm">
+                <a href="https://github.com" target="_blank" class="text-neutral-300 hover:text-white flex items-center gap-1.5">
+                  <i class="fa-brands fa-github"></i> Repository
+                </a>
+                <a href="#projects" class="text-amber-400 hover:underline flex items-center gap-1.5">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 4: Web WordPress & Company Profile -->
+        <article class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-red-600/50 transition flex flex-col group">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                 alt="Website CMS WordPress" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute top-3 right-3 bg-[#0a0a0a]/90 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-red-400 border border-neutral-800">
+              WordPress CMS
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition">04. Corporate Portal & Blog Media</h3>
+              <p class="text-neutral-400 text-sm mt-2 line-clamp-3">
+                Pembuatan website profil perusahaan dan publikasi artikel digital menggunakan WordPress dengan kustomisasi layout, SEO, dan performa cepat.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-300">
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded text-red-300">WordPress</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">Elementor</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">SEO</span>
+              </div>
+              <div class="flex items-center gap-4 pt-2 text-sm">
+                <a href="https://github.com" target="_blank" class="text-neutral-300 hover:text-white flex items-center gap-1.5">
+                  <i class="fa-brands fa-github"></i> Repository
+                </a>
+                <a href="#projects" class="text-red-400 hover:underline flex items-center gap-1.5">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 5: Python Data Script & Automation -->
+        <article class="rounded-2xl bg-[#141414] border border-neutral-800 overflow-hidden hover:border-amber-500/50 transition flex flex-col group">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
+                 alt="Python Data & Automation" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute top-3 right-3 bg-[#0a0a0a]/90 backdrop-blur-md px-2.5 py-1 rounded text-[11px] font-mono text-amber-400 border border-neutral-800">
+              Python Script
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition">05. Data Processing & Automation Tool</h3>
+              <p class="text-neutral-400 text-sm mt-2 line-clamp-3">
+                Skrip otomatisasi menggunakan bahasa Python untuk pengolahan file data tabular, ekstraksi laporan periodik, dan otomasi tugas rutin.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-300">
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded text-amber-300">Python</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">Automation</span>
+                <span class="bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded">Data Analysis</span>
+              </div>
+              <div class="flex items-center gap-4 pt-2 text-sm">
+                <a href="https://github.com" target="_blank" class="text-neutral-300 hover:text-white flex items-center gap-1.5">
+                  <i class="fa-brands fa-github"></i> Repository
+                </a>
+                <a href="#projects" class="text-amber-400 hover:underline flex items-center gap-1.5">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="space-y-8 scroll-mt-24">
+      <div class="border-b border-neutral-800 pb-4">
+        <span class="text-amber-400 font-mono text-sm uppercase tracking-wider">05. Hubungi Saya</span>
+        <h2 class="text-3xl font-bold text-white mt-1">Mari Terhubung & Berkolaborasi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Contact Information -->
+        <div class="space-y-6">
+          <p class="text-neutral-400 leading-relaxed">
+            Tertarik berkolaborasi dalam proyek website, desain UI/UX, atau eksplorasi teknologi digital lainnya? Jangan ragu untuk menghubungi saya melalui kontak di bawah:
+          </p>
+
+          <div class="space-y-4">
+            <!-- Email -->
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-[#141414] border border-neutral-800 hover:border-red-600/40 transition">
+              <div class="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/30 text-red-500 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <p class="text-xs text-neutral-400 font-mono">Gmail</p>
+                <a href="mailto:daffaarvin@gmail.com" class="text-sm font-medium text-neutral-200 hover:text-amber-400 transition">daffaarvin@gmail.com</a>
+              </div>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-[#141414] border border-neutral-800 hover:border-amber-500/40 transition">
+              <div class="w-10 h-10 rounded-lg bg-emerald-600/10 border border-emerald-600/30 text-emerald-400 flex items-center justify-center text-lg">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <p class="text-xs text-neutral-400 font-mono">WhatsApp</p>
+                <a href="https://wa.me/6287748106859" target="_blank" class="text-sm font-medium text-neutral-200 hover:text-emerald-400 transition">0877-4810-6859</a>
+              </div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-[#141414] border border-neutral-800 hover:border-amber-500/40 transition">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div>
+                <p class="text-xs text-neutral-400 font-mono">Instagram</p>
+                <a href="https://instagram.com/avacadaffa_" target="_blank" class="text-sm font-medium text-neutral-200 hover:text-amber-400 transition">@avacadaffa_</a>
+              </div>
+            </div>
+
+            <!-- Lokasi / Kampus -->
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-[#141414] border border-neutral-800">
+              <div class="w-10 h-10 rounded-lg bg-neutral-900 border border-neutral-800 text-amber-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <div>
+                <p class="text-xs text-neutral-400 font-mono">Institusi</p>
+                <p class="text-sm font-medium text-neutral-200">Universitas Pamulang, Kota Serang</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="p-6 rounded-2xl bg-[#141414] border border-neutral-800">
+          <form id="contact-form" class="space-y-4">
+            <div>
+              <label for="name" class="block text-xs font-mono text-neutral-400 mb-1">Nama Lengkap</label>
+              <input type="text" id="name" required placeholder="Contoh: Budi Santoso" 
+                     class="w-full px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-neutral-800 text-neutral-200 focus:outline-none focus:border-amber-500 text-sm">
+            </div>
+
+            <div>
+              <label for="email" class="block text-xs font-mono text-neutral-400 mb-1">Alamat Email</label>
+              <input type="email" id="email" required placeholder="nama@email.com" 
+                     class="w-full px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-neutral-800 text-neutral-200 focus:outline-none focus:border-amber-500 text-sm">
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-mono text-neutral-400 mb-1">Pesan</label>
+              <textarea id="message" rows="4" required placeholder="Tuliskan pesan atau keperluan Anda di sini..." 
+                        class="w-full px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-neutral-800 text-neutral-200 focus:outline-none focus:border-amber-500 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-semibold text-sm transition shadow-lg shadow-red-900/30 flex items-center justify-center gap-2">
+              <span>Kirim Pesan</span>
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+            <div id="form-feedback" class="text-xs text-center font-mono hidden pt-1"></div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CERTIFICATE LIGHTBOX MODAL ==================== -->
+  <div id="cert-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-[#141414] border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-neutral-800 flex items-center justify-between">
+        <div>
+          <h4 id="cert-modal-title" class="text-sm sm:text-base font-bold text-white">Nama Sertifikat</h4>
+          <p id="cert-modal-issuer" class="text-xs text-amber-400 font-mono">Penerbit</p>
+        </div>
+        <button id="cert-modal-close" class="text-neutral-400 hover:text-white w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center transition" aria-label="Tutup">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Image View -->
+      <div class="p-4 sm:p-6 bg-[#0a0a0a] flex items-center justify-center max-h-[75vh] overflow-auto">
+        <img id="cert-modal-img" src="" alt="Sertifikat Daffa Arvin" class="max-w-full max-h-[70vh] rounded-lg object-contain shadow-lg">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-neutral-800/80 bg-[#0a0a0a] py-8 relative z-10 text-center text-sm text-neutral-500">
+    <div class="max-w-6xl mx-auto px-4 space-y-3">
+      <div class="flex justify-center items-center gap-2 text-neutral-400">
+        <span>Dibuat dengan</span>        
+        <span>menggunakan HTML, CSS, & JavaScript</span>
+      </div>
+      <p class="text-xs">&copy; 2026 Daffa Arvin Karkasa. Universitas Pamulang.</p>
+    </div>
+  </footer>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
